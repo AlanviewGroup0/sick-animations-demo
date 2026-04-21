@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Really Sick Animations — Demo</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap");
+    
+    :root {
+      --cinematic: cubic-bezier(0.87, 0.05, 0.02, 0.97);
+      --bg: #0a0a0a;
+      --accent: #ff3366;
+      --text: #ffffff;
+      --muted: rgba(255,255,255,0.5);
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+    
+    h1 {
+      font-size: 48px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 8px;
+      letter-spacing: -1px;
+    }
+    
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 18px;
+      margin-bottom: 60px;
+    }
+    
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+    }
+    
+    .demo-card {
+      background: #111;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #222;
+    }
+    
+    .demo-label {
+      padding: 16px 20px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--muted);
+      border-bottom: 1px solid #222;
+    }
+    
+    .stage {
+      width: 100%;
+      height: 250px;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    
+    /* Demo 1: Wipe Reveal */
+    .wipe-demo .wipe {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    
+    .wipe-demo .wipe::before,
+    .wipe-demo .wipe::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      animation: wipeIn 1s var(--cinematic) both, wipeOut 1s var(--cinematic) forwards;
+    }
+    
+    .wipe-demo .wipe::before {
+      background: var(--accent);
+      animation-delay: 0s, 1.4s;
+    }
+    
+    .wipe-demo .wipe::after {
+      background: #fff;
+      animation-delay: 0.15s, 1.25s;
+    }
+    
+    @keyframes wipeIn {
+      from { transform: translateX(-101%); }
+      to { transform: translateX(0); }
+    }
+    
+    @keyframes wipeOut {
+      from { transform: translateX(0); }
+      to { transform: translateX(101%); }
+    }
+    
+    .wipe-demo .text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 0.8s var(--cinematic) 0.8s forwards;
+    }
+    
+    .wipe-demo .text h3 {
+      font-size: 28px;
+      font-weight: 700;
+    }
+    
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translate(-50%, calc(-50% + 20px));
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+      }
+    }
+    
+    /* Demo 2: Diagonal Mask */
+    .mask-demo .mask {
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      animation: maskSlide 1.5s var(--cinematic) infinite;
+    }
+    
+    @keyframes maskSlide {
+      0% {
+        clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%);
+      }
+      50% {
+        clip-path: polygon(0 0, 130% 0, 100% 100%, -30% 100%);
+      }
+      100% {
+        clip-path: polygon(130% 0, 130% 0, 100% 100%, 100% 100%);
+      }
+    }
+    
+    .mask-demo .text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 24px;
+      font-weight: 700;
+      z-index: 2;
+    }
+    
+    /* Demo 3: Staggered Grid */
+    .grid-demo {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 40px;
+      place-items: center;
+    }
+    
+    .grid-item {
+      width: 60px;
+      height: 60px;
+      background: var(--accent);
+      border-radius: 8px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: gridPop 0.6s var(--cinematic) forwards;
+    }
+    
+    .grid-item:nth-child(1) { animation-delay: 0.1s; }
+    .grid-item:nth-child(2) { animation-delay: 0.2s; }
+    .grid-item:nth-child(3) { animation-delay: 0.3s; }
+    .grid-item:nth-child(4) { animation-delay: 0.4s; }
+    .grid-item:nth-child(5) { animation-delay: 0.5s; background: #fff; }
+    .grid-item:nth-child(6) { animation-delay: 0.6s; }
+    .grid-item:nth-child(7) { animation-delay: 0.7s; }
+    .grid-item:nth-child(8) { animation-delay: 0.8s; }
+    .grid-item:nth-child(9) { animation-delay: 0.9s; }
+    
+    @keyframes gridPop {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Demo 4: Floating Orbs */
+    .orb-demo {
+      position: relative;
+    }
+    
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.6;
+    }
+    
+    .orb-1 {
+      width: 150px;
+      height: 150px;
+      background: var(--accent);
+      top: 20%;
+      left: 20%;
+      animation: float1 6s ease-in-out infinite;
+    }
+    
+    .orb-2 {
+      width: 120px;
+      height: 120px;
+      background: #3366ff;
+      top: 50%;
+      right: 20%;
+      animation: float2 5s ease-in-out infinite;
+    }
+    
+    .orb-3 {
+      width: 80px;
+      height: 80px;
+      background: #fff;
+      bottom: 20%;
+      left: 40%;
+      animation: float3 7s ease-in-out infinite;
+    }
+    
+    @keyframes float1 {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(30px, -30px); }
+    }
+    
+    @keyframes float2 {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-20px, 20px); }
+    }
+    
+    @keyframes float3 {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(20px, 15px); }
+    }
+    
+    .orb-demo .text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 20px;
+      font-weight: 300;
+      z-index: 2;
+      text-align: center;
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 60px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Really Sick Animations</h1>
+    <p class="subtitle">Pure CSS. No After Effects. Record the browser.</p>
+    
+    <div class="demo-grid">
+      <!-- Demo 1: Wipe Reveal -->
+      <div class="demo-card">
+        <div class="demo-label">01 — Layered Wipe Reveal</div>
+        <div class="stage wipe-demo">
+          <div class="wipe"></div>
+          <div class="text">
+            <h3>REVEAL</h3>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Demo 2: Diagonal Mask -->
+      <div class="demo-card">
+        <div class="demo-label">02 — Diagonal Clip-Path</div>
+        <div class="stage mask-demo">
+          <div class="mask"></div>
+          <div class="text">DIAGONAL</div>
+        </div>
+      </div>
+      
+      <!-- Demo 3: Staggered Grid -->
+      <div class="demo-card">
+        <div class="demo-label">03 — Staggered Grid Pop</div>
+        <div class="stage grid-demo">
+          <div class="grid-item"></div>
+          <div class="grid-item"></div>
+          <div class="grid-item"></div>
+          <div class="grid-item"></div>
+          <div class="grid-item"></div>
+          <div class="grid-item"></div>
+          <div class="grid-item"></div>
+          <div class="grid-item"></div>
+          <div class="grid-item"></div>
+        </div>
+      </div>
+      
+      <!-- Demo 4: Floating Orbs -->
+      <div class="demo-card">
+        <div class="demo-label">04 — Ambient Motion (Loop)</div>
+        <div class="stage orb-demo">
+          <div class="orb orb-1"></div>
+          <div class="orb orb-2"></div>
+          <div class="orb orb-3"></div>
+          <div class="text">
+            Ambient<br/>Backgrounds
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer">
+      Built with the <a href="https://github.com/AlanviewGroup0/really-sick-animations" target="_blank">Really Sick Animations</a> skill for OpenClaw
+    </div>
+  </div>
+</body>
+</html>
